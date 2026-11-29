@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="telegram-bot" content="">
+<title>Fewest Lines</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+  if (window.Telegram && window.Telegram.WebApp) {
+    document.documentElement.setAttribute("data-tg", "1");
+    document.documentElement.setAttribute("data-theme", window.Telegram.WebApp.colorScheme || "");
+  }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M4 18 9.5 7.5 14 13l3.5-4.5L20 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <div>
+      <h1>Fewest Lines</h1>
+      <p class="tagline">Reach the target in as few straight lines as you can.</p>
+    </div>
+  </div>
+  <p id="hello" class="hello" hidden></p>
+</header>
+
+<p class="sub">Each straight line — any of 8 directions — counts as one. Early levels show your possible moves. You only have a limited number of lines: run out and you must undo or retry.</p>
+
+<section class="stats" aria-label="Level information">
+  <div class="stat"><span class="stat-label" id="lvlabel">Level</span><span class="stat-val"><b id="lv">1</b></span></div>
+  <div class="stat"><span class="stat-label">Lines</span><span class="stat-val"><b id="used">0</b><i class="sep">/</i><b id="lim">0</b></span></div>
+  <div class="stat"><span class="stat-label">Par</span><span class="stat-val"><b id="par">0</b></span></div>
+</section>
+
+<div class="progrow"><span class="prog-label">Lines left</span><div class="prog"><i id="progfill"></i></div><b id="left" class="prog-num">0</b></div>
+
+<div id="ch" class="ch" hidden></div>
+
+<div class="board-wrap">
+  <svg id="board" viewBox="0 0 432 432" role="img" aria-label="Puzzle board"></svg>
+</div>
+
+<div id="msg" role="status"></div>
+
+<div class="btns">
+  <button id="prev" type="button"><span class="ico">‹</span>Prev</button>
+  <button id="undo" type="button"><span class="ico">↺</span>Undo</button>
+  <button id="reset" type="button"><span class="ico">⟲</span>Reset</button>
+  <button id="daily" type="button"><span class="ico">✦</span>Daily</button>
+  <button id="next" type="button" class="main"><span class="ico">→</span>Next</button>
+  <button id="share" class="main" hidden>Copy result</button>
+  <button id="chal" class="main" hidden>Challenge a friend</button>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
