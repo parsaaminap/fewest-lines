@@ -218,7 +218,7 @@ function boot(){
     animateLast = false;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var h = '<defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--grid)" stroke-width="2"/></pattern>' +
-      '<linearGradient id="seggrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="segstop1"/><stop offset="1" class="segstop2"/></linearGradient>' +
+      '<linearGradient id="seggrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="432" y2="432"><stop offset="0" class="segstop1"/><stop offset="1" class="segstop2"/></linearGradient>' +
       '<radialGradient id="meg" cx="0.35" cy="0.3" r="1"><stop offset="0" class="mestop1"/><stop offset="1" class="mestop2"/></radialGradient></defs>';
     var reach = {};
     if (!won && !failed) moves(lvl.b, pos % N, (pos / N) | 0).forEach(function (m) { reach[m[1] * N + m[0]] = 1; });
